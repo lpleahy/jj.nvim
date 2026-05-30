@@ -43,6 +43,9 @@ M.config = {
 			targeted = { fg = "#5a9e6f", ctermfg = "Green" },
 		},
 	},
+	annotate = {
+		change_id_length = 6,
+	},
 	terminal = {
 		cursor_render_delay = 10,
 		window = {

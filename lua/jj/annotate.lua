@@ -211,8 +211,11 @@ function M.file()
 		return
 	end
 
-	local template =
-		'join(" | ", commit.change_id().short(6), commit.author().name(), commit.author().timestamp().format("%Y-%m-%d %H:%M:%S %Z")) ++ "\n"'
+	local length = require("jj").config.annotate.change_id_length or 6
+	local template = string.format(
+		'join(" | ", commit.change_id().short(%d), commit.author().name(), commit.author().timestamp().format("%%Y-%%m-%%d %%H:%%M:%%S %%Z")) ++ "\\n"',
+		length
+	)
 
 	local filename, revision, err = get_annotate_target()
 	if not filename then
@@ -344,8 +347,11 @@ function M.line()
 		end
 	end
 
-	local template =
-		'join(" | ", commit.change_id().short(6), commit.author().name(), commit.author().timestamp().format("%Y-%m-%d %H:%M:%S %Z")) ++ "\n"'
+	local length = require("jj").config.annotate.change_id_length or 6
+	local template = string.format(
+		'join(" | ", commit.change_id().short(%d), commit.author().name(), commit.author().timestamp().format("%%Y-%%m-%%d %%H:%%M:%%S %%Z")) ++ "\\n"',
+		length
+	)
 
 	local filename, revision, err = get_annotate_target()
 	if not filename then
